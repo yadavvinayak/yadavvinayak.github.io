@@ -1,6 +1,5 @@
 /* Warm editorial theme inspired by the look of anthropic.com and claude.ai.
    Their typefaces are proprietary, so these are free lookalikes. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap');
 
 :root {
   --bg: #faf9f5;
@@ -235,11 +234,26 @@ footer {
   font-size: .85rem;
 }
 
+.nav a.active { color: var(--text); box-shadow: 0 2px 0 var(--clay); }
+.menu-toggle { display: none; }
+.skip-link { position: absolute; left: -999px; z-index: 20; padding: 10px 16px; background: var(--text); color: var(--bg); }
+.skip-link:focus { left: 12px; top: 12px; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .hero, .two-col, .contact-wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .skill-grid, .impact-grid { grid-template-columns: repeat(2, 1fr); }
-  .nav { display: none; }
+  /* Without JavaScript the links wrap onto their own row */
+  .topbar { flex-wrap: wrap; row-gap: 10px; }
+  .nav { order: 4; width: 100%; flex-wrap: wrap; gap: 4px 18px; }
+  .js .menu-toggle {
+    display: block; margin-left: auto; padding: 6px 12px;
+    background: none; border: 1px solid var(--text); border-radius: 8px;
+    font: 500 .85rem var(--sans); color: var(--text); cursor: pointer;
+  }
+  .js .nav { display: none; }
+  .js .nav.open { display: flex; flex-direction: column; }
+  .js .nav a { padding: 8px 0; align-self: flex-start; }
 }
 @media (max-width: 640px) {
   .section { padding-top: 64px; padding-bottom: 64px; }
@@ -248,10 +262,31 @@ footer {
   .timeline-item { gap: 8px; }
   .project-card { padding: 24px; }
   .status-pill { padding: 6px 12px; font-size: .75rem; }
-  .brand { font-size: .95rem; }
+  .brand { font-size: .9rem; }
+  .status-pill { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .cursor { animation: none; }
   .project-card { transition: none; }
 }
+
+/* ---------- Editorial + code refinements ---------- */
+:root { --ink: #1f1e1d; --oat: #e3dacc; }
+h1 { letter-spacing: -0.03em; }
+.icon { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.2em; margin-right: 8px; flex: none; }
+.skill-group h3 .icon { color: var(--clay); }
+.btn { border-radius: 8px; }
+.btn.primary { background: var(--clay-text); border-color: var(--clay-text); color: var(--bg); }
+.terminal-card, .contact-terminal { background: var(--ink); color: var(--bg); border: 1px solid var(--ink); border-radius: 16px; overflow: hidden; box-shadow: none; }
+.terminal-head { background: #2b2a27; border-color: #3d3b37; }
+.dot.red, .dot.yellow, .dot.green { background: #5e5b55; }
+.terminal-title, .terminal-card .muted, .terminal-card .output, .metric-line span { color: #b0aea5; }
+.terminal-card .ok { color: #a3b88a; }
+.metric-line strong, .cursor { color: #e8957a; }
+.contact-terminal pre { color: var(--bg); font-family: var(--mono); white-space: pre-wrap; }
+.contact-terminal i { color: #788c5d; font-style: normal; }
+.contact-terminal em { color: #e8957a; font-style: normal; }
+.project-card:nth-child(2), .project-card:nth-child(4) { background: var(--bg-alt); }
+.project-card:nth-child(3), .project-card:nth-child(5) { background: var(--oat); }
+.chips b { font-family: var(--mono); font-weight: 400; }

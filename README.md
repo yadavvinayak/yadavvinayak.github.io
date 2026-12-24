@@ -1,6 +1,6 @@
 # Vinayak Yadav — Kubernetes / Linux / DevOps Portfolio
 
-A one-page, GitHub Pages-ready portfolio with a Kubernetes/Linux operations aesthetic.
+A one-page, GitHub Pages-ready portfolio with Kubernetes/Linux operations content and a warm, editorial visual style.
 
 ## Sections
 
@@ -31,10 +31,6 @@ Open `http://localhost:8000`.
 3. Push to the `main` branch.
 4. In GitHub: Settings → Pages → Source: GitHub Actions.
 5. The included workflow will publish the site.
-
-## Before publishing
-
-Update the contact links and any project URLs you want to expose. The current version intentionally does not invent a GitHub profile URL because the supplied resume/LinkedIn materials did not establish one.
 
 ## Source note
 
